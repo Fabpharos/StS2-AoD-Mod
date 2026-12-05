@@ -55,6 +55,7 @@ public sealed class AngelsCharacter : PlaceholderCharacterModel
     public const string HeavyAttackTrigger = "HeavyAttack";
     public const float HeavyAttackDelay = 0.35f;
     public const string VolleyTrigger = "Volley";
+    public const string LeapTrigger = "Leap";
 
     protected override List<(AnimState, string)> AnimationStates
     {
@@ -63,6 +64,7 @@ public sealed class AngelsCharacter : PlaceholderCharacterModel
             var states = base.AnimationStates;
             states.Add((new AnimState("attack_heavy"), HeavyAttackTrigger));
             states.Add((new AnimState("attack_volley"), VolleyTrigger));
+            states.Add((new AnimState("attack_leap"), LeapTrigger));
             return states;
         }
     }
