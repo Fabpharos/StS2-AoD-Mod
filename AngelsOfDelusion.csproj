@@ -28,7 +28,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="art/**;tools/**;rig/**;dev/**;docs/**;AngelsOfDelusion/**" />
+    <!-- Godot.NET.Sdk builds into .godot/mono/temp, so stale generated .cs files in .godot/ (e.g. a Debug build
+         made by the Godot editor) or in the old obj/ and bin/ folders would otherwise be compiled too and clash. -->
+    <Compile Remove=".godot/**;obj/**;bin/**;publish/**;art/**;tools/**;rig/**;dev/**;docs/**;AngelsOfDelusion/**" />
     <None Include="AngelsOfDelusion.json;project.godot;README.md;docs/**;rig/*.toml" />
   </ItemGroup>
 
