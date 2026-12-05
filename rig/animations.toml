@@ -1,0 +1,126 @@
+# Every animation is a list of timed poses. Run build.ps1 after changing anything here.
+#
+#   t            seconds from the start
+#   <bone>       rotation in degrees from the resting pose. Positive = counter-clockwise,
+#                so for arms: positive swings forward and up, negative swings back.
+#   "<bone>.x"   move right (+) or left (-), in art pixels. "<bone>.y" = up (+) or down (-).
+#                Use these on hips (the whole body) and foot_near / foot_far (steps).
+#   "<bone>.sx"  stretch along the bone, "<bone>.sy" across it. 1 = normal size.
+#   "<part>.alpha"  fade a part: 0 = invisible, 1 = solid.
+#   "<part>.image"  show a different image on that part, e.g. "hand_far_grip". "" = nothing.
+#   ease         how the body arrives at this pose: "smooth" (default), "in", "out", "snap", "linear"
+#
+#   shots        things that fly out, like arrows. from and to are art pixels from the spot she
+#                stands on (right, up), arc is how high it curves. t = appears, land = disappears.
+#
+# A bone you leave out of a pose keeps moving towards the next pose that mentions it.
+# Bones start in the resting pose, and return to it at the last pose unless end = "hold".
+# Ears, ribbon and skirt move by themselves.
+#
+# The game needs: idle_loop, low_health_loop, attack, cast, hurt, die, relaxed_loop (merchant),
+# overgrowth_loop, hive_loop, glory_loop (rest site in act 1, 2, 3).
+#
+# To add your own attack: copy [attack_heavy], rename it, change the poses, then add one line
+# to AnimationStates in src/Character/AngelsCharacter.cs. docs/ANIMATION.md shows the card side.
+
+[idle_loop]
+poses = [
+  { t = 0.0 },
+  { t = 1.1, "hips.y" = -12, torso = -2, head = 2, arm_near = 4, forearm_near = 3, arm_far = -4, forearm_far = -3 },
+  { t = 2.2 },
+]
+
+[low_health_loop]
+end = "hold"
+poses = [
+  { t = 0.0, "hips.y" = -70, torso = -16, head = -8, arm_near = 38, forearm_near = 30, arm_far = -12, forearm_far = -20 },
+  { t = 0.75, "hips.y" = -88, torso = -20, head = -12, arm_near = 42, forearm_near = 30, arm_far = -14, forearm_far = -22 },
+  { t = 1.5, "hips.y" = -70, torso = -16, head = -8, arm_near = 38, forearm_near = 30, arm_far = -12, forearm_far = -20 },
+]
+
+# Lunging punch. The hit lands 0.15 s in (AttackAnimDelay in AngelsCharacter.cs).
+[attack]
+poses = [
+  { t = 0.0 },
+  { t = 0.08, ease = "out", "hips.x" = -50, "hips.y" = -30, torso = 10, arm_near = -25, forearm_near = 55, arm_far = 30 },
+  { t = 0.16, ease = "snap", "hips.x" = 170, "hips.y" = -60, "foot_far.x" = 150, torso = -16, head = 12, arm_near = 118, forearm_near = 18, hand_near = 36, arm_far = -60, forearm_far = -40 },
+  { t = 0.34, "hips.x" = 176, "hips.y" = -66, "foot_far.x" = 150, torso = -18, head = 14, arm_near = 114, forearm_near = 18, hand_near = 36, arm_far = -65, forearm_far = -42 },
+  { t = 0.65 },
+]
+
+# High kick. The hit lands 0.35 s in.
+[attack_heavy]
+poses = [
+  { t = 0.0 },
+  { t = 0.24, ease = "out", "hips.x" = -50, "hips.y" = -60, torso = -12, head = 6, arm_near = 40, forearm_near = 40, arm_far = 25, "foot_far.x" = 60, "foot_far.y" = 160 },
+  { t = 0.36, ease = "snap", "hips.x" = 90, "hips.y" = -20, torso = 20, head = -14, arm_near = -35, forearm_near = -10, arm_far = 50, "foot_near.x" = 60, "foot_far.x" = 660, "foot_far.y" = 560 },
+  { t = 0.58, "hips.x" = 94, "hips.y" = -24, torso = 22, head = -16, arm_near = -40, forearm_near = -12, arm_far = 54, "foot_near.x" = 60, "foot_far.x" = 655, "foot_far.y" = 530 },
+  { t = 0.8, "hips.x" = 40, "hips.y" = -40, torso = 4, "foot_near.x" = 30, "foot_far.x" = 180, "foot_far.y" = 70 },
+  { t = 1.05 },
+]
+
+# Energy bow volley. She lets go at 0.40 s; the flying bolts are fired from the code
+# (src/Vfx/VolleyVfx.cs) so they keep flying if another volley starts.
+# rig/poses/bow_pose.png is this pose at t = 0.38.
+[attack_volley]
+poses = [
+  { t = 0.0, "bow.alpha" = 0 },
+  { t = 0.24, ease = "out", "hips.x" = -20, "hips.y" = -36, "foot_far.x" = 110, "foot_near.x" = -50, torso = 4, head = -4, arm_far = 66, forearm_far = -14, hand_far = -30, arm_near = -62, forearm_near = 193, hand_near = 34, "bow.alpha" = 1, "hand_far.image" = "hand_far_grip", "hand_near.image" = "hand_near_fist" },
+  { t = 0.40, "hips.x" = -26, "hips.y" = -40, "foot_far.x" = 110, "foot_near.x" = -50, torso = 5, head = -5, arm_far = 65, forearm_far = -14, hand_far = -30, arm_near = -66, forearm_near = 195, hand_near = 34 },
+  { t = 0.47, ease = "snap", "hips.x" = -44, "hips.y" = -40, "foot_far.x" = 110, "foot_near.x" = -50, torso = 9, head = -8, arm_far = 62, forearm_far = -12, hand_far = -26, arm_near = -88, forearm_near = 150, hand_near = 10, "hand_near.image" = "hand_near" },
+  { t = 0.78, "hips.x" = -34, "hips.y" = -36, "foot_far.x" = 110, "foot_near.x" = -50, torso = 7, head = -6, arm_far = 62, forearm_far = -14, hand_far = -28, arm_near = -80, forearm_near = 140, hand_near = 10, "bow.alpha" = 1 },
+  { t = 0.86, "bow.alpha" = 1 },
+  { t = 0.98, "bow.alpha" = 0, "hand_far.image" = "hand_far" },
+  { t = 1.15 },
+]
+shots = [
+  { part = "bolt", t = 0.22, land = 0.40, from = [286, 787], to = [280, 783] },
+]
+
+[cast]
+poses = [
+  { t = 0.0 },
+  { t = 0.16, ease = "out", "hips.y" = -50, torso = -8, head = -6, arm_far = -25, forearm_far = -20, arm_near = 25 },
+  { t = 0.28, ease = "snap", "hips.y" = 0, torso = 9, head = 6, arm_far = 75, forearm_far = 30, hand_far = 20, arm_near = -30 },
+  { t = 0.55, "hips.y" = -3, torso = 10, head = 7, arm_far = 80, forearm_far = 28, hand_far = 24, arm_near = -33 },
+  { t = 0.95 },
+]
+
+[hurt]
+poses = [
+  { t = 0.0 },
+  { t = 0.06, ease = "snap", "hips.x" = -80, "hips.y" = -35, torso = 16, head = 14, arm_near = 30, arm_far = 35 },
+  { t = 0.2, "hips.x" = -70, "hips.y" = -38, torso = 11, head = 4, arm_near = 20, arm_far = 25 },
+  { t = 0.5 },
+]
+
+[die]
+end = "hold"
+poses = [
+  { t = 0.0 },
+  { t = 0.12, ease = "snap", "hips.x" = -60, "hips.y" = -40, torso = 15, head = 16, arm_near = 20, arm_far = 35 },
+  { t = 0.6, ease = "in", "hips.x" = -20, "hips.y" = -290, "foot_near.x" = -170, "foot_far.x" = 30, torso = -12, head = -18, arm_near = 30, forearm_near = 10, arm_far = -10, forearm_far = -20 },
+  { t = 0.85, ease = "out", "hips.x" = -10, "hips.y" = -305, "foot_near.x" = -170, "foot_far.x" = 30, torso = -24, head = -28, arm_near = 44, forearm_near = 16, arm_far = -4, forearm_far = -30 },
+  { t = 1.2, "hips.x" = -10, "hips.y" = -308, "foot_near.x" = -170, "foot_far.x" = 30, torso = -27, head = -32, arm_near = 48, forearm_near = 18, arm_far = -2, forearm_far = -32 },
+]
+
+[relaxed_loop]
+end = "hold"
+poses = [
+  { t = 0.0, torso = 2, arm_near = 16, forearm_near = 12, arm_far = -14, forearm_far = -10 },
+  { t = 1.4, "hips.y" = -10, head = 4, arm_near = 18, forearm_near = 14, arm_far = -16, forearm_far = -12 },
+  { t = 2.8, torso = 2, arm_near = 16, forearm_near = 12, arm_far = -14, forearm_far = -10 },
+]
+
+# Sitting by the fire.
+[overgrowth_loop]
+end = "hold"
+poses = [
+  { t = 0.0, "hips.x" = -90, "hips.y" = -330, "foot_near.x" = 310, "foot_far.x" = 220, torso = -6, head = -6, arm_near = 42, forearm_near = 45, arm_far = 25, forearm_far = 10 },
+  { t = 1.6, "hips.x" = -90, "hips.y" = -330, "foot_near.x" = 310, "foot_far.x" = 220, torso = -9, head = -9, arm_near = 45, forearm_near = 45, arm_far = 25, forearm_far = 10 },
+  { t = 3.2, "hips.x" = -90, "hips.y" = -330, "foot_near.x" = 310, "foot_far.x" = 220, torso = -6, head = -6, arm_near = 42, forearm_near = 45, arm_far = 25, forearm_far = 10 },
+]
+[hive_loop]
+copy = "overgrowth_loop"
+[glory_loop]
+copy = "overgrowth_loop"

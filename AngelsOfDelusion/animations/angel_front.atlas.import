@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://72dxl242g61l"
+path="res://.godot/imported/angel_front.atlas-9c49e5db4fd156581883a5ada3c3504e.spatlas"
+
+[deps]
+
+source_file="res://AngelsOfDelusion/animations/angel_front.atlas"
+dest_files=["res://.godot/imported/angel_front.atlas-9c49e5db4fd156581883a5ada3c3504e.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

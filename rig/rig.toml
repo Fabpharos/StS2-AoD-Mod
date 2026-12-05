@@ -1,0 +1,123 @@
+# The character's skeleton. Run build.ps1 after changing anything here.
+#
+# Art: every PNG in rig/art is a full-canvas layer (same size, transparent background),
+# so the layers stacked together make the whole character. Export them straight from Krita.
+# All positions below are pixels on that canvas (x right, y down). The character faces right.
+
+canvas = [832, 1216]
+ground = [362, 1190]   # the point that stands on the floor in game
+
+# at     = the joint the bone rotates around
+# tip    = where the bone points (the next joint along)
+# near   = closest to the viewer, far = the other side of the body
+[bones]
+hips          = { parent = "root", at = [457, 610] }
+pelvis        = { parent = "hips", at = [487, 680], tip = [467, 540] }
+torso         = { parent = "pelvis", at = [467, 540], tip = [437, 355] }
+head          = { parent = "torso", at = [437, 335], tip = [442, 150] }
+ear_far       = { parent = "head", at = [460, 142], tip = [457, 40] }
+ear_near      = { parent = "head", at = [362, 155], tip = [202, 50] }
+ribbon        = { parent = "head", at = [352, 330], tip = [197, 440] }
+hair_back     = { parent = "head", at = [497, 345], tip = [547, 405] }
+arm_far       = { parent = "torso", at = [514, 385], tip = [552, 483] }
+forearm_far   = { parent = "arm_far", at = [552, 483], tip = [647, 608] }
+hand_far      = { parent = "forearm_far", at = [652, 612], tip = [747, 645] }
+arm_near      = { parent = "torso", at = [367, 385], tip = [324, 480] }
+forearm_near  = { parent = "arm_near", at = [324, 480], tip = [222, 618] }
+hand_near     = { parent = "forearm_near", at = [213, 622], tip = [102, 655] }
+skirt_far     = { parent = "pelvis", at = [577, 625], tip = [662, 870] }
+skirt_near    = { parent = "pelvis", at = [342, 625], tip = [172, 850] }
+foot_far      = { parent = "root", at = [430, 1165] }
+foot_near     = { parent = "root", at = [267, 1180] }
+thigh_far     = { parent = "hips", at = [492, 660], tip = [470, 868] }
+shin_far      = { parent = "thigh_far", at = [470, 868], tip = [430, 1165] }
+thigh_near    = { parent = "hips", at = [392, 640], tip = [348, 858] }
+shin_near     = { parent = "thigh_near", at = [348, 858], tip = [267, 1180] }
+bolt         = { parent = "root", at = [285, 405] }
+
+# Legs: the feet stay planted and the knees bend by themselves when the hips move.
+[legs]
+far  = { bones = ["thigh_far", "shin_far"],   foot = "foot_far" }
+near = { bones = ["thigh_near", "shin_near"], foot = "foot_near" }
+
+# These swing by themselves in every animation.
+# Higher strength = stiffer, higher damping (max 1) = keeps swinging longer.
+[cloth]
+ears   = { bones = ["ear_far", "ear_near"],     strength = 190, damping = 0.82, inertia = 0.35 }
+ribbon = { bones = ["ribbon", "hair_back"],     strength = 110, damping = 0.86, inertia = 0.5 }
+skirt  = { bones = ["skirt_far", "skirt_near"], strength = 170, damping = 0.82, inertia = 0.3 }
+
+# Drawn back to front. The image is art/<name>.png.
+# image  = use another part's image.   hidden = only appears when an animation shows it.
+# alpha  = starts see-through (0) until an animation fades it in.
+# slot   = an alternative image for that part, swapped in by an animation ("hand_far.image").
+# pose   = the image was painted over a screenshot of a pose (see [poses] at the end).
+# bone = the bone it follows, if that has a different name.
+# bend = the image bends smoothly along these bones instead of moving stiffly with one.
+[[parts]]
+name = "ribbon"
+[[parts]]
+name = "hair_back"
+[[parts]]
+name = "ear_far"
+[[parts]]
+name = "ear_near"
+[[parts]]
+name = "hand_far"
+[[parts]]
+name = "hand_far_grip"
+slot = "hand_far"
+pose = "bow"
+[[parts]]
+name = "forearm_far"
+[[parts]]
+name = "arm_far"
+[[parts]]
+name = "skirt_far"
+[[parts]]
+name = "bows_far"
+bone = "pelvis"
+[[parts]]
+name = "shin_far"
+[[parts]]
+name = "thigh_far"
+[[parts]]
+name = "shin_near"
+[[parts]]
+name = "thigh_near"
+[[parts]]
+name = "skirt_near"
+[[parts]]
+name = "body"
+bend = ["pelvis", "torso"]
+[[parts]]
+name = "bows_near"
+bone = "pelvis"
+[[parts]]
+name = "head"
+[[parts]]
+name = "bow"
+bone = "hand_far"
+pose = "bow"
+alpha = 0
+[[parts]]
+name = "bolt"
+hidden = true
+[[parts]]
+name = "hand_near"
+[[parts]]
+name = "hand_near_fist"
+slot = "hand_near"
+pose = "bow"
+[[parts]]
+name = "forearm_near"
+[[parts]]
+name = "arm_near"
+
+# Screenshots of poses that parts were painted over (rig/poses/<name>_pose.png).
+# ground = where her ground point is in the image.
+# bones  = where those bones were in that pose: x, y (right, up from the ground point) and angle.
+[poses.bow]
+canvas = [1024, 1024]
+ground = [270, 1250]
+bones = { hand_far = [380.549, 781.576, 6.844], hand_near = [41.470, 766.160, 4.590] }

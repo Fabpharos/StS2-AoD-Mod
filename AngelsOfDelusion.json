@@ -4,7 +4,7 @@
   "author": "trifo",
   "description": "Play as the Angels of Delusion: three fighters, three health bars.",
   "version": "v0.1.0",
-  "has_pck": false,
+  "has_pck": true,
   "has_dll": true,
   "min_game_version": "0.111.0",
   "dependencies": [{"id": "BaseLib", "min_version": "v3.4.0"}],

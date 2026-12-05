@@ -3,3 +3,10 @@ obj/
 *.user
 .vs/
 .idea/
+.godot/
+publish/
+# Your own path overrides (GodotPath, Sts2Path)
+Directory.Build.props
+# Copied in by tools/setup.ps1
+dev/spine/windows/
+__pycache__/
