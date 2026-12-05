@@ -12,3 +12,22 @@ poses = [
   { t = 3.25, ease = "in", "hips.y" = -4, torso = -0.5, head = 0, wing = -2 },
   { t = 4.0 },
 ]
+
+# Default attack: a heavy overhead hammer swing (the hammer itself is not drawn yet; it will
+# hang from the "hammer" bone in her hand). She uncrosses her arms and shouts, winds up on
+# her toes, brings the arm over the top in one hard arc, and sinks into the impact.
+# Her arm turns clockwise the whole way: back and up for the wind-up, then over and down.
+[attack]
+poses = [
+  { t = 0.0 },
+  { t = 0.06, ease = "out", "torso.image" = "torso_open", "head.image" = "head_shout", "arm_near.image" = "arm_near", "forearm_near.image" = "forearm_near", "hips.y" = -12, torso = -4, arm_near = -10, forearm_near = 0 },
+  { t = 0.40, ease = "out", "hips.x" = -22, "hips.y" = 16, toe_far = -9, toe_near = -9, torso = 15, head = 9, arm_near = -170, forearm_near = -55, ponytail = 0 },
+  { t = 0.46, ease = "snap", "hips.x" = 24, "hips.y" = -32, torso = -26, "torso.sx" = 0.93, head = -12, arm_near = -276, forearm_near = 6 },
+  { t = 0.50, "hips.x" = 30, "hips.y" = -38, torso = -28, "torso.sx" = 0.94, head = -14, arm_near = -280, forearm_near = 8 },
+  { t = 0.54, "hips.x" = 24, "hips.y" = -35, torso = -27, "torso.sx" = 0.97, head = -12, arm_near = -278, forearm_near = 6 },
+  { t = 0.58, "hips.x" = 28, "hips.y" = -36, torso = -28, "torso.sx" = 0.98, head = -13, arm_near = -279, forearm_near = 7 },
+  { t = 0.72, "hips.x" = 27, "hips.y" = -35, torso = -27, head = -12, arm_near = -280, forearm_near = 7 },
+  { t = 1.00, ease = "in", "hips.x" = 10, "hips.y" = -14, torso = -8, head = -3, arm_near = -340, forearm_near = 2 },
+  { t = 1.18, "hips.y" = 0, torso = 0, head = 0, arm_near = -360, forearm_near = 0 },
+  { t = 1.25, "torso.image" = "torso", "head.image" = "head", "arm_near.image" = "", "forearm_near.image" = "", arm_near = -360 },
+]

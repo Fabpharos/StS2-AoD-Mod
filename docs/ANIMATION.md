@@ -235,6 +235,7 @@ The art is drawn at 4× its combat size, so it stays sharp on the character sele
 | Class (`src/Pets/AngelPet.cs`) | `AngelMiddle` | `AngelBack` |
 | Cloth | ponytail, wing, skirt | twin tail, wing, skirt |
 | Idle | 4 s: slow sway, then up on her toes | 3 s: two quick bobs, rocking forward and back, head tilting against it; her halo floats on its own beat |
+| Attack | hammer swing (below) | not yet |
 
 Each rig folder works exactly like `rig/` and also holds `source.png`, the image she was cut from. Each class points at its scene with `CustomVisualPath` and returns `null` from `CreateCustomVisuals` (so the old PNG isn't used).
 
@@ -242,18 +243,42 @@ Things that differ from the front Angel:
 
 - **Tiptoe feet (second Angel).** `toe_far` / `toe_near` sit at the front of each sole, and the ankles (`foot_far` / `foot_near`, which the legs reach for) hang from them. Rotating the toes negative lifts her heels; raise `"hips.y"` a little at the same time so her legs stay straight. Her shoes follow the toe bones.
 - **Cloth:** ponytail, wing and skirt.
-- **Arms.** The second Angel's crossed arms are part of `torso`; the third Angel's arms are separate (`arm_far`, `arm_near`) but drawn clasped behind her back. Attacks that move the arms will need new art (for example painted over a pose screenshot, like the bow).
+- **Arms.** At rest the second Angel's crossed arms are part of `torso`; her attack swaps in separate arm parts (below); the third Angel's arms are separate (`arm_far`, `arm_near`) but drawn clasped behind her back. Attacks that move the arms will need new art (for example painted over a pose screenshot, like the bow).
 - **Knees (third Angel).** Her legs are nearly straight, so the knee joints sit exactly on her knees and her idle only lowers her hips a few pixels; bending them further shows seams in her stockings.
 - **Pets are monsters to the game.** It doesn't use the player's `AnimationStates`; it plays these names automatically when they exist:
 
   | Animation | When |
   |---|---|
-  | `idle_loop` | always (the only one they have so far) |
+  | `idle_loop` | always |
   | `hurt` | she takes damage (trigger `Hit`) |
   | `attack`, `cast` | triggers `Attack`, `Cast` |
   | `die` | death (trigger `Dead`) |
 
   Missing ones are skipped with a warning in the log; she just keeps idling. To play other names, override `SetupCustomAnimationStates` in her class (BaseLib's `CustomMonsterModel`).
+
+### The second Angel's hammer swing (`attack`)
+
+A heavy overhead swing with a hammer that isn't drawn yet. The game plays it on her `Attack` trigger and returns to `idle_loop` afterwards.
+
+| Time (s) | What happens |
+|---|---|
+| 0.00–0.06 | She swaps to the attack parts: `torso_open` (arms uncrossed), the `arm_near` / `forearm_near` arm, and `head_shout` (eyes squeezed shut, shouting). |
+| 0.06–0.40 | Wind-up: up on her toes, leaning back, the arm going back and up behind her head with the elbow cocked. |
+| 0.40–0.46 | The strike: the arm comes over the top in one fast arc and stops out in front of her. |
+| **0.46** | **Impact**: she sinks into a crouch with a squash of the torso, and a small shudder until 0.58. |
+| 0.72–1.18 | She straightens up slowly; the arm swings down to her side. |
+| 1.25 | Back to the crossed arms and her normal face. |
+
+Her arm turns clockwise the whole way (`arm_near` goes from 0 to −360 degrees), so the swing never reverses.
+
+The attack parts were cut from `rig_middle/source_attack.png`, the same pose with arms down and a shouting face, so they line up with the rest of her. They are swapped in with `"<part>.image"` keys: `torso_open` and `head_shout` are alternative images on the `torso` and `head` parts (`slot = ...` in `rig.toml`), and the arm parts are `hidden = true` until the attack shows them.
+
+**Adding the hammer.** The `hammer` bone sits in her hand, at the grip. To draw it:
+1. Put a full-canvas layer `rig_middle/art/hammer.png` with the hammer drawn in her hanging right hand as it is in `source_attack.png`: grip at the hand, head hanging down.
+2. Add a part right after `forearm_near` in `rig_middle/rig.toml`: `name = "hammer"`, `bone = "hammer"`, `hidden = true`.
+3. In `[attack]`, add `"hammer.image" = "hammer"` to the 0.06 pose and `"hammer.image" = ""` to the last one.
+
+**Using it.** Pets don't act yet, so nothing in the game triggers it. When one does, play it with `CreatureCmd.TriggerAnim(petCreature, "Attack", 0.46f)` before dealing the damage, so the hit lands at the impact.
 
 ## Adding another rigged character
 

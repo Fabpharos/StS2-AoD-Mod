@@ -17,6 +17,9 @@ head       = { parent = "torso", at = [447, 262], tip = [457, 120] }
 ponytail   = { parent = "head", at = [332, 100], tip = [242, 290] }
 backpack   = { parent = "torso", at = [362, 300], tip = [312, 480] }
 wing       = { parent = "backpack", at = [267, 445], tip = [72, 345] }
+arm_near   = { parent = "torso", at = [377, 318], tip = [380, 468] }
+forearm_near = { parent = "arm_near", at = [380, 468], tip = [364, 672] }
+hammer     = { parent = "forearm_near", at = [364, 672] }   # where a hammer image will go
 skirt      = { parent = "hips", at = [487, 515], tip = [492, 640] }
 toe_far    = { parent = "root", at = [542, 1195] }
 foot_far   = { parent = "toe_far", at = [460, 1105] }
@@ -37,6 +40,8 @@ wing     = { bones = ["wing"],     strength = 150, damping = 0.82, inertia = 0.4
 skirt    = { bones = ["skirt"],    strength = 260, damping = 0.8,  inertia = 0.25 }
 
 # Drawn back to front.
+# The *_open / *_shout / arm parts come from source_attack.png (same pose, arms down, shouting)
+# and are swapped in by the attack animation.
 [[parts]]
 name = "wing"
 [[parts]]
@@ -60,6 +65,18 @@ name = "skirt"
 [[parts]]
 name = "torso"
 [[parts]]
+name = "torso_open"
+slot = "torso"
+[[parts]]
+name = "forearm_near"
+hidden = true
+[[parts]]
+name = "arm_near"
+hidden = true
+[[parts]]
 name = "ponytail"
 [[parts]]
 name = "head"
+[[parts]]
+name = "head_shout"
+slot = "head"
