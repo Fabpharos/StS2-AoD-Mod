@@ -6,6 +6,7 @@ A playable character made of three Angels, each with her own health bar.
 - The **other two Angels** are pets (25 HP each), spawned every combat by the starter relic **Angels' Halo**.
   Their HP carries over between combats; a KO'd Angel returns at 1 HP.
 - Starter deck: 5 Strike, 5 Defend (placeholder card art).
+- Cards: **Halo Volley** (Common Attack, 1 energy): deal 6 (9) damage to ALL enemies with an energy bow volley.
 
 The front Angel is fully animated (a Spine skeleton, like the base game's characters): idle, attacks, a high kick, an energy bow volley, casting, getting hurt, dying, plus the shop, campfire and character select screens. How it works, and how to change it: **[docs/ANIMATION.md](docs/ANIMATION.md)**.
 
@@ -55,7 +56,7 @@ Main menu → **Mod Configuration** → untick *Angels of Delusion*, or delete/r
 - `src/Character` — character model (incl. animated scenes and attack triggers) and card/relic/potion pools
 - `src/Pets` — the two pet Angels
 - `src/Relics` — Angels' Halo (spawns pets, saves their HP)
-- `src/Cards` — starter cards
+- `src/Cards` — starter cards and Halo Volley
 - `src/Patches` — Harmony patch that lines the three Angels up
 - `src/Vfx` — the bow volley's flying bolts
 - `rig/` — the front Angel's art layers, skeleton and animations (`rig.toml`, `animations.toml`, `build_rig.py`)
