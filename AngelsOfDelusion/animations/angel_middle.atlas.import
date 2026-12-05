@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://2os3ntcfd2lo"
+path="res://.godot/imported/angel_middle.atlas-3a79e8394eb2cff476991f1e88e9da87.spatlas"
+
+[deps]
+
+source_file="res://AngelsOfDelusion/animations/angel_middle.atlas"
+dest_files=["res://.godot/imported/angel_middle.atlas-3a79e8394eb2cff476991f1e88e9da87.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

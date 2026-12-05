@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AngelsOfDelusion.Extensions;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
@@ -30,12 +31,18 @@ public abstract class AngelPet : CustomPetModel, ILocalizationProvider
     public List<(string, string)>? Localization => new MonsterLoc(DisplayName, new (string, string)[0]);
 }
 
+/// <summary>
+/// The second Angel is an animated Spine skeleton (rig_middle/, see docs/ANIMATION.md) rather than a PNG.
+/// </summary>
 public sealed class AngelMiddle : AngelPet
 {
     public override int BaseMaxHp => 25;
     public override int Slot => 0;
     protected override string SpriteFile => AngelArt.Middle;
     protected override string DisplayName => "Second Angel";
+
+    public override string CustomVisualPath => ModAssets.Scene("angel_middle.tscn");
+    public override NCreatureVisuals? CreateCustomVisuals() => null;
 }
 
 public sealed class AngelBack : AngelPet

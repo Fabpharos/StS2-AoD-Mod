@@ -1,0 +1,14 @@
+# The second Angel's animations. Same format as rig/animations.toml (see docs/ANIMATION.md).
+# She is a pet to the game, which plays idle_loop, and hurt / attack / cast / die when they exist.
+
+# Sways a little, then rises onto her toes for a moment.
+[idle_loop]
+poses = [
+  { t = 0.0 },
+  { t = 1.0, "hips.x" = 10, torso = -2.5, head = 2, wing = 6 },
+  { t = 2.0, "hips.x" = -6, torso = 2, head = -1, wing = -3 },
+  { t = 2.3, ease = "out", toe_far = -14, toe_near = -14, "hips.y" = 22, torso = 0.5, head = 3, wing = 10 },
+  { t = 2.9, toe_far = -15, toe_near = -15, "hips.y" = 24, "hips.x" = 2, torso = 1, head = 3.5, wing = 8 },
+  { t = 3.25, ease = "in", "hips.y" = -4, torso = -0.5, head = 0, wing = -2 },
+  { t = 4.0 },
+]

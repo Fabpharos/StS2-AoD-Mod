@@ -1,5 +1,6 @@
 extends Node2D
 ## Animation previewer. Press Play (F5) in Godot, then click an animation.
+## "-- --character=middle" previews AngelsOfDelusion/animations/angel_middle instead of angel_front.
 ## With "-- --sheet=<folder>" it saves a strip of frames per animation instead, then quits.
 ## With "-- --pose=<animation>@<seconds> --out=<file.png>" it saves one frame at full art size on
 ## white, for painting over (inpainting), and prints the [poses] entry for rig/rig.toml. Options:
@@ -13,6 +14,9 @@ const FRAMES := 8
 
 
 func _ready() -> void:
+	var who := option("character", "front")
+	if who != "front":
+		sprite.skeleton_data_res = load("res://AngelsOfDelusion/animations/angel_%s_skel_data.tres" % who)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--pose="):
 			await save_pose()
@@ -31,6 +35,8 @@ func _ready() -> void:
 		button.pressed.connect(play.bind(anim.get_name()))
 		list.add_child(button)
 	play("idle_loop")
+	list.add_child(Label.new())
+	list.get_child(-1).text = "Run with -- --character=middle for the second Angel"
 
 
 func play(anim: String) -> void:

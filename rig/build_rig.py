@@ -1,7 +1,9 @@
 """Builds the Spine 4.2 skeleton and texture atlas the game loads.
 
-In:  rig/rig.toml, rig/animations.toml, rig/art/*.png
-Out: AngelsOfDelusion/animations/angel_front.{spine-json,atlas,png}
+Usage: python rig/build_rig.py [rig folder]     (default: rig/, the front Angel)
+
+In:  <rig folder>/rig.toml, <rig folder>/animations.toml, <rig folder>/art/*.png
+Out: AngelsOfDelusion/animations/<name>.{spine-json,atlas,png}, where name is set in rig.toml
 """
 import json
 import math
@@ -13,6 +15,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "AngelsOfDelusion" / "animations"
+RIG = HERE        # the rig folder being built; set in main()
 NAME = "angel_front"
 SPINE_VERSION = "4.2.43"  # what the base game's characters were exported with
 PADDING = 4
@@ -92,7 +95,7 @@ def load_parts(rig):
     parts = []
     for part in rig.cfg["parts"]:
         file = part.get("image", part["name"])
-        path = HERE / "art" / f"{file}.png"
+        path = RIG / "art" / f"{file}.png"
         if not path.exists():
             fail(f"missing art: {path}")
         image = Image.open(path).convert("RGBA")
@@ -296,8 +299,12 @@ def timeline_json(anim, timeline, keys):
 
 
 def main():
-    rig = Rig(tomllib.loads((HERE / "rig.toml").read_text("utf-8")))
-    anims = tomllib.loads((HERE / "animations.toml").read_text("utf-8"))
+    global RIG, NAME
+    RIG = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE
+    cfg = tomllib.loads((RIG / "rig.toml").read_text("utf-8"))
+    NAME = cfg.get("name", NAME)
+    rig = Rig(cfg)
+    anims = tomllib.loads((RIG / "animations.toml").read_text("utf-8"))
     parts = load_parts(rig)
     sheet, atlas = pack(parts)
 
@@ -339,7 +346,7 @@ def main():
     sheet.save(OUT / f"{NAME}.png")
     (OUT / f"{NAME}.atlas").write_text(atlas, "utf-8", newline="\n")
     (OUT / f"{NAME}.spine-json").write_text(json.dumps(skeleton, separators=(",", ":")), "utf-8")
-    print(f"Built {len(rig.bones)} bones, {len(parts)} parts, {len(anims)} animations")
+    print(f"Built {NAME}: {len(rig.bones)} bones, {len(parts)} parts, {len(anims)} animations")
 
 
 if __name__ == "__main__":

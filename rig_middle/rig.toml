@@ -1,0 +1,64 @@
+# The second Angel's skeleton. Same format as rig/rig.toml (see docs/ANIMATION.md).
+# Run build.ps1 after changing anything here.
+# Art: every PNG in rig_middle/art is a full-canvas layer. Positions are pixels on that canvas
+# (x right, y down). She faces right. "near" = closest to the viewer.
+
+name = "angel_middle"   # output: AngelsOfDelusion/animations/angel_middle.*
+canvas = [832, 1216]
+ground = [422, 1198]   # the point that stands on the floor in game
+
+# toe_* sit at the front of each sole: rotating them lifts the heels onto tiptoe.
+# foot_* (the ankles) hang from the toes, and the legs reach for them.
+[bones]
+hips       = { parent = "root", at = [452, 600] }
+torso      = { parent = "hips", at = [487, 520], tip = [447, 265] }
+head       = { parent = "torso", at = [447, 262], tip = [457, 120] }
+ponytail   = { parent = "head", at = [332, 100], tip = [242, 290] }
+backpack   = { parent = "torso", at = [362, 300], tip = [312, 480] }
+wing       = { parent = "backpack", at = [267, 445], tip = [72, 345] }
+skirt      = { parent = "hips", at = [487, 515], tip = [492, 640] }
+toe_far    = { parent = "root", at = [542, 1195] }
+foot_far   = { parent = "toe_far", at = [460, 1105] }
+toe_near   = { parent = "root", at = [482, 1200] }
+foot_near  = { parent = "toe_near", at = [367, 1125] }
+thigh_far  = { parent = "hips", at = [512, 600], tip = [492, 855] }
+shin_far   = { parent = "thigh_far", at = [492, 855], tip = [460, 1105] }
+thigh_near = { parent = "hips", at = [402, 600], tip = [387, 885] }
+shin_near  = { parent = "thigh_near", at = [387, 885], tip = [367, 1125] }
+
+[legs]
+far  = { bones = ["thigh_far", "shin_far"],   foot = "foot_far" }
+near = { bones = ["thigh_near", "shin_near"], foot = "foot_near" }
+
+[cloth]
+ponytail = { bones = ["ponytail"], strength = 110, damping = 0.86, inertia = 0.5 }
+wing     = { bones = ["wing"],     strength = 150, damping = 0.82, inertia = 0.4 }
+skirt    = { bones = ["skirt"],    strength = 260, damping = 0.8,  inertia = 0.25 }
+
+# Drawn back to front.
+[[parts]]
+name = "wing"
+[[parts]]
+name = "backpack"
+[[parts]]
+name = "shoe_far"
+bone = "toe_far"
+[[parts]]
+name = "thigh_far"
+[[parts]]
+name = "shin_far"
+[[parts]]
+name = "shoe_near"
+bone = "toe_near"
+[[parts]]
+name = "thigh_near"
+[[parts]]
+name = "shin_near"
+[[parts]]
+name = "skirt"
+[[parts]]
+name = "torso"
+[[parts]]
+name = "ponytail"
+[[parts]]
+name = "head"

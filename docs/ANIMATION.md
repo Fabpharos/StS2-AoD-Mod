@@ -1,8 +1,8 @@
-# How the front Angel's animations work
+# How the Angels' animations work
 
 The front Angel (the player) is animated like the base game's characters: she is a **Spine 4.2 skeleton**. Instead of the paid Spine editor, a Python script builds the skeleton from plain PNG layers and two text files you can edit. Godot then packs it into the mod's `.pck`.
 
-The two pet Angels are still static PNGs (see `src/AngelArt.cs`). [Rigging a pet](#rigging-a-pet-later) at the end explains how to give them the same treatment.
+The **second Angel** (a pet) is animated the same way from her own folder, `rig_middle/`: see [The second Angel](#the-second-angel). The third Angel is still a static PNG (see `src/AngelArt.cs`); [Rigging another pet](#rigging-another-pet) explains how to animate her too.
 
 ## Contents
 
@@ -17,7 +17,8 @@ The two pet Angels are still static PNGs (see `src/AngelArt.cs`). [Rigging a pet
 - [Adding painted art for a pose (inpainting)](#adding-painted-art-for-a-pose-inpainting)
 - [The scenes](#the-scenes)
 - [Gotchas](#gotchas)
-- [Rigging a pet later](#rigging-a-pet-later)
+- [The second Angel](#the-second-angel)
+- [Rigging another pet](#rigging-another-pet)
 
 ## The pipeline
 
@@ -26,7 +27,7 @@ rig/art/*.png          body-part layers (full canvas, stacked = the whole charac
 rig/rig.toml           joints, draw order, legs, cloth
 rig/animations.toml    timed poses for every animation
         |
-        |  python rig/build_rig.py            (run by build.ps1)
+        |  python rig/build_rig.py rig        (build.ps1 runs it for rig/ and rig_middle/)
         v
 AngelsOfDelusion/animations/angel_front.spine-json   the skeleton and animations
 AngelsOfDelusion/animations/angel_front.atlas/.png   all parts packed into one texture
@@ -57,7 +58,7 @@ This downloads Godot 4.5.1 (.NET) and the Spine plugin into `%LOCALAPPDATA%\sts2
 |---|---|
 | Rebuild everything and install into the game | `powershell -ExecutionPolicy Bypass -File build.ps1` (close the game first) |
 | Rebuild only the animations, for the previewer | `build.ps1 -RigOnly` |
-| Watch animations | Open the repo folder in Godot 4.5.1 (`%LOCALAPPDATA%\sts2-modding\godot\...`) and press **F5**. Click an animation's name to play it. |
+| Watch animations | Open the repo folder in Godot 4.5.1 (`%LOCALAPPDATA%\sts2-modding\godot\...`) and press **F5**. Click an animation's name to play it. For the second Angel, run the console exe with `--path . dev/preview.tscn -- --character=middle`. |
 | Save frames of every animation as images | `<godot console exe> --path . dev/preview.tscn -- --sheet=C:/some/folder` |
 
 Change `rig/*.toml` or `rig/art`, run `build.ps1 -RigOnly`, and press F5 again in Godot.
@@ -222,11 +223,32 @@ The art is drawn at 4× its combat size, so it stays sharp on the character sele
 - If the game is open while you build, the mod files are locked. Close it first.
 - Pose screenshots wait 3 s so the cloth can settle. Cloth is still slightly random, so two screenshots of the same pose can differ a little in the ears and skirt.
 
-## Rigging a pet later
+## The second Angel
 
-The pet Angels use `AngelArt.CreateVisuals` (a flat PNG). To animate one the same way:
+She has her own rig folder, `rig_middle/` (`rig.toml`, `animations.toml`, `art/`, and `source.png`, the image she was cut from). It works exactly like `rig/`; `name = "angel_middle"` in its `rig.toml` makes the builder write `AngelsOfDelusion/animations/angel_middle.*`. Her combat scene is `AngelsOfDelusion/scenes/angel_middle.tscn` (scale 0.24), and `AngelMiddle` in `src/Pets/AngelPet.cs` points at it with `CustomVisualPath`.
 
-1. Make a second rig: copy `rig/` to e.g. `rig_middle/`, then change `NAME` and the output folder at the top of its `build_rig.py`. Add a line to `build.ps1` to run it.
-2. Copy `angel_front_skel_data.tres` and `angel_front.tscn` for it, pointing at the new files.
-3. In the pet's class (`src/Pets/AngelPet.cs`), make `CreateCustomVisuals` return `NodeFactory<NCreatureVisuals>.CreateFromScene(<scene path>)` instead of the PNG.
-4. Pets are monsters to the game, so they don't use the player's `AnimationStates`. Their idle and hurt animations need hooking up separately.
+Things that differ from the front Angel:
+
+- **Tiptoe feet.** `toe_far` / `toe_near` sit at the front of each sole, and the ankles (`foot_far` / `foot_near`, which the legs reach for) hang from them. Rotating the toes negative lifts her heels; raise `"hips.y"` a little at the same time so her legs stay straight. Her shoes follow the toe bones.
+- **Cloth:** ponytail, wing and skirt.
+- **Arms** are crossed and part of `torso`. An attack with arm movement will need new art for the arms (for example painted over a pose screenshot, like the bow).
+- **Pets are monsters to the game.** It doesn't use the player's `AnimationStates`; it plays these names automatically when they exist:
+
+  | Animation | When |
+  |---|---|
+  | `idle_loop` | always (the only one she has so far) |
+  | `hurt` | she takes damage (trigger `Hit`) |
+  | `attack`, `cast` | triggers `Attack`, `Cast` |
+  | `die` | death (trigger `Dead`) |
+
+  Missing ones are skipped with a warning in the log; she just keeps idling. To play other names, override `SetupCustomAnimationStates` in her class (BaseLib's `CustomMonsterModel`).
+
+Her idle (4 s loop): sways forward and back, then at 2.3 s rises onto her toes until about 3.2 s.
+
+## Rigging another pet
+
+To animate the third Angel the same way:
+
+1. Make a rig folder, e.g. `rig_back/`, with a `rig.toml` (set `name = "angel_back"`), an `animations.toml` with at least `idle_loop`, and her layers in `art/`. Add `'rig_back'` to the rig list at the top of `build.ps1`.
+2. Copy `angel_middle_skel_data.tres` and `angel_middle.tscn` for her, pointing at the new files. Run `build.ps1` once, then set `mipmaps/generate=true` in her new `angel_back.png.import` and build again.
+3. In `AngelBack` (`src/Pets/AngelPet.cs`), add the same two lines as `AngelMiddle`: `CustomVisualPath` returning her scene, and `CreateCustomVisuals() => null`.

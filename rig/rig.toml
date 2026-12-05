@@ -4,6 +4,7 @@
 # so the layers stacked together make the whole character. Export them straight from Krita.
 # All positions below are pixels on that canvas (x right, y down). The character faces right.
 
+name = "angel_front"   # output: AngelsOfDelusion/animations/angel_front.*
 canvas = [832, 1216]
 ground = [362, 1190]   # the point that stands on the floor in game
 

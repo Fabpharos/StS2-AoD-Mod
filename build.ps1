@@ -24,7 +24,10 @@ function Invoke-Step($name, [scriptblock]$command) {
     if ($LASTEXITCODE -ne 0) { throw "$name failed" }
 }
 
-Invoke-Step 'Rig' { python rig/build_rig.py }
+# One rig folder per animated character: rig/ is the front Angel, rig_middle/ the second Angel.
+foreach ($rig in 'rig', 'rig_middle') {
+    Invoke-Step "Rig $rig" { python rig/build_rig.py $rig }
+}
 if (-not (Test-Path '.godot/extension_list.cfg')) {
     # The first import only registers the Spine plugin.
     & $godot --headless --path . --import | Out-Null
