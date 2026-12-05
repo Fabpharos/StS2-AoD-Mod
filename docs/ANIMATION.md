@@ -14,6 +14,7 @@ The two pet Angels are still static PNGs (see `src/AngelArt.cs`). [Rigging a pet
 - [Where the game uses each animation](#where-the-game-uses-each-animation)
 - [Making a new attack](#making-a-new-attack)
 - [The bow volley](#the-bow-volley)
+- [The flip attack (Perfect Pitch)](#the-flip-attack-perfect-pitch)
 - [Adding painted art for a pose (inpainting)](#adding-painted-art-for-a-pose-inpainting)
 - [The scenes](#the-scenes)
 - [Gotchas](#gotchas)
@@ -139,6 +140,7 @@ Timing tips: the base game's attacks hit 0.15 s in, and whole attacks last 0.5�
 | `die` | Death (holds the last pose) | `Dead` |
 | `attack_heavy` | High kick, for cards that ask for it | `HeavyAttack` |
 | `attack_volley` | Energy bow volley, for cards that ask for it | `Volley` |
+| `attack_leap` | Flip over the enemy and crash down legs-up (Perfect Pitch) | `Leap` |
 | `relaxed_loop` | Standing in the merchant's shop | (scene) |
 | `overgrowth_loop`, `hive_loop`, `glory_loop` | Sitting at the campfire in acts 1, 2, 3 | (scene) |
 
@@ -184,6 +186,41 @@ await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Ta
 For a card that hits every enemy, pass them all: **`src/Cards/HaloVolley.cs`** is a complete example (deals damage to ALL enemies, with the bolts spread across them). The bolt count, spread and flight time are constants at the top of `VolleyVfx.cs`. The bolt picture is `AngelsOfDelusion/images/vfx/bolt.png`. If you change the release time in `animations.toml`, change `VolleyVfx.ReleaseTime` to match.
 
 The volley's bow and hands came from inpainting (next section). The hands are swapped with `"hand_far.image"` / `"hand_near.image"` keys, and the bow fades with `"bow.alpha"`.
+
+## The flip attack (Perfect Pitch)
+
+`attack_leap` is split the same way as the volley, because how far she travels depends on where the enemies stand:
+
+- **`rig/animations.toml` → `[attack_leap]`** only poses her body *in place*: crouch, arms up at take-off, a tuck for the flip, legs up for the crash, a rebound, and a landing crouch.
+- **`src/Animation/LeapAttack.cs`** moves her whole body (the combat `Visuals` node) on the same timeline: an arc up to above the target with one forward flip around her body's centre, a drop onto the target, then a hop back home. Her health bar stays put.
+
+| Time (s) | Pose (animations.toml) | Motion (LeapAttack.cs) |
+|---|---|---|
+| 0.00–0.20 | crouch | stays home |
+| 0.20–0.62 | take-off, tuck | arcs up to above the target, flipping once |
+| 0.62–0.70 | legs up, leaning back | drops onto the target; **the hit lands at 0.70** with a screen shake |
+| 0.70–0.82 | rebound | bounces up and back |
+| 0.82–1.20 | untuck, land | hops back to her place |
+| 1.20–1.40 | settle | home |
+
+If you retime the animation, change the constants at the top of `LeapAttack.cs` to match.
+
+She lands on the top of the target's hitbox. If a card passes several targets, she lands on the middle of the group (the average of their hitbox tops). On Fast speed both the animation and the motion run twice as fast. On Instant she doesn't travel. She is drawn in front of the enemies while she lands on them.
+
+A card uses it with one line (`src/Cards/PerfectPitch.cs` is the full example):
+
+```csharp
+using AngelsOfDelusion.Animation;
+...
+await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target!)
+    .WithLeap(Owner.Creature, new[] { cardPlay.Target! })
+    .WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
+    .Execute(choiceContext);
+```
+
+For an all-enemies version, use `.TargetingAllOpponents(CombatState!)` and pass `CombatState!.HittableEnemies` to `WithLeap`.
+
+The jump height, hop height and crash tilt are also constants at the top of `LeapAttack.cs`.
 
 ## Adding painted art for a pose (inpainting)
 

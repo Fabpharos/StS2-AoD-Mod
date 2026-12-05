@@ -77,6 +77,24 @@ shots = [
   { part = "bolt", t = 0.22, land = 0.40, from = [286, 787], to = [280, 783] },
 ]
 
+# Flip over the enemy and crash down on it legs-up. These are only her body's poses, in place:
+# src/Animation/LeapAttack.cs moves and spins her to the enemy and back, on the same timeline:
+# take off 0.20 s, flip until 0.62 s, crash 0.70 s (the hit), hop back 0.82-1.20 s.
+[attack_leap]
+poses = [
+  { t = 0.0 },
+  { t = 0.16, ease = "out", "hips.y" = -100, torso = -14, head = 8, arm_near = -35, forearm_near = 20, arm_far = -40, forearm_far = -15 },
+  { t = 0.24, ease = "snap", "hips.y" = 40, "foot_near.y" = 90, "foot_far.y" = 70, torso = 4, head = 4, arm_near = 160, forearm_near = 10, arm_far = 150, forearm_far = 10 },
+  { t = 0.36, ease = "out", "hips.y" = 20, "foot_near.x" = 60, "foot_near.y" = 360, "foot_far.x" = 40, "foot_far.y" = 330, torso = -26, head = -16, arm_near = 50, forearm_near = 80, arm_far = 45, forearm_far = 70 },
+  { t = 0.52, "hips.y" = 20, "foot_near.x" = 60, "foot_near.y" = 360, "foot_far.x" = 40, "foot_far.y" = 330, torso = -26, head = -16, arm_near = 50, forearm_near = 80, arm_far = 45, forearm_far = 70 },
+  { t = 0.64, ease = "out", "hips.y" = 30, "foot_near.x" = 230, "foot_near.y" = 1000, "foot_far.x" = 170, "foot_far.y" = 960, torso = 40, head = 18, arm_near = 175, forearm_near = 20, arm_far = 165, forearm_far = 25 },
+  { t = 0.70, ease = "snap", "hips.y" = -10, "foot_near.x" = 260, "foot_near.y" = 1010, "foot_far.x" = 200, "foot_far.y" = 970, torso = 52, head = 24, arm_near = 195, forearm_near = 30, arm_far = 185, forearm_far = 30 },
+  { t = 0.82, "hips.y" = 10, "foot_near.x" = 150, "foot_near.y" = 700, "foot_far.x" = 110, "foot_far.y" = 660, torso = 30, head = 10, arm_near = 120, forearm_near = 40, arm_far = 110, forearm_far = 40 },
+  { t = 1.02, ease = "out", "hips.y" = 30, "foot_near.y" = 140, "foot_far.y" = 120, torso = -6, head = -4, arm_near = 40, arm_far = 35 },
+  { t = 1.20, ease = "snap", "hips.y" = -80, torso = -10, head = 6, arm_near = -20, arm_far = -25 },
+  { t = 1.40 },
+]
+
 [cast]
 poses = [
   { t = 0.0 },
