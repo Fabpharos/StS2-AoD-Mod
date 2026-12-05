@@ -1,0 +1,65 @@
+# The third Angel's skeleton. Same format as rig/rig.toml (see docs/ANIMATION.md).
+# Work in progress: the art and cut can still be improved.
+# Run build.ps1 after changing anything here.
+# Art: every PNG in rig_back/art is a full-canvas layer. Positions are pixels on that canvas
+# (x right, y down). She faces right. "near" = closest to the viewer.
+
+name = "angel_back"   # output: AngelsOfDelusion/animations/angel_back.*
+canvas = [896, 1152]
+ground = [446, 1132]   # the point that stands on the floor in game
+
+[bones]
+hips       = { parent = "root", at = [416, 630] }
+torso      = { parent = "hips", at = [416, 620], tip = [496, 345] }
+head       = { parent = "torso", at = [501, 340], tip = [566, 140] }
+halo       = { parent = "head", at = [536, 75] }
+tail_back  = { parent = "head", at = [376, 170], tip = [311, 320] }
+wing       = { parent = "torso", at = [336, 410], tip = [46, 220] }
+arm_far    = { parent = "torso", at = [566, 380], tip = [656, 460] }
+arm_near   = { parent = "torso", at = [426, 380], tip = [136, 540] }
+skirt      = { parent = "hips", at = [376, 600], tip = [376, 700] }
+foot_far   = { parent = "root", at = [501, 985] }
+foot_near  = { parent = "root", at = [391, 995] }
+thigh_far  = { parent = "hips", at = [456, 660], tip = [454, 842] }
+shin_far   = { parent = "thigh_far", at = [454, 842], tip = [501, 985] }
+thigh_near = { parent = "hips", at = [351, 660], tip = [336, 850] }
+shin_near  = { parent = "thigh_near", at = [336, 850], tip = [391, 995] }
+
+[legs]
+far  = { bones = ["thigh_far", "shin_far"],   foot = "foot_far" }
+near = { bones = ["thigh_near", "shin_near"], foot = "foot_near" }
+
+[cloth]
+tail  = { bones = ["tail_back"], strength = 100, damping = 0.88, inertia = 0.55 }
+wing  = { bones = ["wing"],      strength = 160, damping = 0.82, inertia = 0.4 }
+skirt = { bones = ["skirt"],     strength = 260, damping = 0.8,  inertia = 0.25 }
+
+# Drawn back to front.
+[[parts]]
+name = "wing"
+[[parts]]
+name = "arm_far"
+[[parts]]
+name = "tail_back"
+[[parts]]
+name = "halo"
+[[parts]]
+name = "thigh_far"
+[[parts]]
+name = "shin_far"
+[[parts]]
+name = "foot_far"
+[[parts]]
+name = "thigh_near"
+[[parts]]
+name = "shin_near"
+[[parts]]
+name = "foot_near"
+[[parts]]
+name = "skirt"
+[[parts]]
+name = "torso"
+[[parts]]
+name = "arm_near"
+[[parts]]
+name = "head"

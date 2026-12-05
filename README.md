@@ -36,16 +36,11 @@ The game is found through Steam automatically. If yours lives elsewhere, create 
 
 The **front Angel** is a rig built from body-part layers in `rig/art` (see [docs/ANIMATION.md](docs/ANIMATION.md)).
 
-The **second Angel** is animated too, from `rig_middle/`.
+The **second and third Angels** are animated the same way, from `rig_middle/` and `rig_back/`.
 
-The **third Angel** is still a plain PNG loaded at runtime from `mods\AngelsOfDelusionrt\`
-(source copies live in `art/characters/`):
+**Work in progress:** all three character sprites are first versions; the art, cut and rigs can still be improved.
 
-| File | Angel |
-|---|---|
-| `angel_back.png` | third (pet) |
-
-Missing files fall back to `angel_placeholder.png`. Sprites taller than ~450 px are scaled to ~300 px.
+`src/AngelArt.cs` can still load a pet's sprite as a plain PNG from `mods\AngelsOfDelusion\art\` (falling back to `angel_placeholder.png`), but no Angel uses it now.
 
 ## Disable
 
@@ -60,7 +55,7 @@ Main menu → **Mod Configuration** → untick *Angels of Delusion*, or delete/r
 - `src/Patches` — Harmony patch that lines the three Angels up
 - `src/Vfx` — the bow volley's flying bolts
 - `rig/` — the front Angel's art layers, skeleton and animations (`rig.toml`, `animations.toml`), plus `build_rig.py`
-- `rig_middle/` — the same for the second Angel
+- `rig_middle/`, `rig_back/` — the same for the second and third Angels
 - `AngelsOfDelusion/` — Godot assets packed into the `.pck`: generated skeleton, scenes, effect images
 - `dev/` — animation previewer (open the repo in Godot 4.5.1 and press F5)
 - `docs/ANIMATION.md` — how the animations work

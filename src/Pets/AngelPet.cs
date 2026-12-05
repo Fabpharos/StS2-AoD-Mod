@@ -45,10 +45,16 @@ public sealed class AngelMiddle : AngelPet
     public override NCreatureVisuals? CreateCustomVisuals() => null;
 }
 
+/// <summary>
+/// The third Angel is an animated Spine skeleton (rig_back/, see docs/ANIMATION.md) rather than a PNG.
+/// </summary>
 public sealed class AngelBack : AngelPet
 {
     public override int BaseMaxHp => 25;
     public override int Slot => 1;
     protected override string SpriteFile => AngelArt.Back;
     protected override string DisplayName => "Third Angel";
+
+    public override string CustomVisualPath => ModAssets.Scene("angel_back.tscn");
+    public override NCreatureVisuals? CreateCustomVisuals() => null;
 }

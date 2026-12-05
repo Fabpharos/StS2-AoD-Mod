@@ -1,0 +1,13 @@
+# The third Angel's animations. Same format as rig/animations.toml (see docs/ANIMATION.md).
+# She is a pet to the game, which plays idle_loop, and hurt / attack / cast / die when they exist.
+
+# A quicker, bouncier rhythm than the second Angel: two small bobs per 3 s loop, rocking forward
+# and back with her head tilting against it, while her halo floats on its own beat.
+[idle_loop]
+poses = [
+  { t = 0.0 },
+  { t = 0.75, "hips.y" = -3, "hips.x" = 3, torso = -3, head = 3, arm_near = 2, "halo.y" = 10, halo = -3 },
+  { t = 1.5, torso = 1.5, head = -2, arm_near = -1, "halo.y" = 2, halo = 2 },
+  { t = 2.25, "hips.y" = -2, "hips.x" = -2, torso = -1.5, head = 2.5, arm_near = 1, "halo.y" = 12, halo = 3 },
+  { t = 3.0 },
+]

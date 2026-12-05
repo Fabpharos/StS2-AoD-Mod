@@ -1,4 +1,5 @@
 # The character's skeleton. Run build.ps1 after changing anything here.
+# Work in progress: the art and cut can still be improved.
 #
 # Art: every PNG in rig/art is a full-canvas layer (same size, transparent background),
 # so the layers stacked together make the whole character. Export them straight from Krita.

@@ -1,4 +1,5 @@
 # The second Angel's skeleton. Same format as rig/rig.toml (see docs/ANIMATION.md).
+# Work in progress: the art and cut can still be improved.
 # Run build.ps1 after changing anything here.
 # Art: every PNG in rig_middle/art is a full-canvas layer. Positions are pixels on that canvas
 # (x right, y down). She faces right. "near" = closest to the viewer.

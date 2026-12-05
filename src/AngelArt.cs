@@ -10,9 +10,9 @@ namespace AngelsOfDelusion;
 /// <summary>
 /// Loads the pet Angels' combat sprites straight from PNG files next to the mod DLL, so their art can be
 /// swapped without rebuilding. Drop your files into mods/AngelsOfDelusion/art/:
-///   angel_back.png   - third Angel (pet, own HP)
 /// Missing files fall back to angel_placeholder.png.
-/// The front Angel (the player) and the second Angel are animated Spine skeletons instead: see docs/ANIMATION.md.
+/// All three Angels are now animated Spine skeletons (see docs/ANIMATION.md), so this is only a fallback
+/// for pets that return to a flat sprite.
 /// </summary>
 public static class AngelArt
 {

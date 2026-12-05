@@ -24,8 +24,8 @@ function Invoke-Step($name, [scriptblock]$command) {
     if ($LASTEXITCODE -ne 0) { throw "$name failed" }
 }
 
-# One rig folder per animated character: rig/ is the front Angel, rig_middle/ the second Angel.
-foreach ($rig in 'rig', 'rig_middle') {
+# One rig folder per animated character: rig/ front Angel, rig_middle/ second, rig_back/ third.
+foreach ($rig in 'rig', 'rig_middle', 'rig_back') {
     Invoke-Step "Rig $rig" { python rig/build_rig.py $rig }
 }
 if (-not (Test-Path '.godot/extension_list.cfg')) {
