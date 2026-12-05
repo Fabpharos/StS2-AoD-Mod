@@ -181,7 +181,7 @@ await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Ta
     .Execute(choiceContext);
 ```
 
-For a card that hits every enemy, pass them all (`Owner.Creature.CombatState!.HittableEnemies`). The bolt count, spread and flight time are constants at the top of `VolleyVfx.cs`. The bolt picture is `AngelsOfDelusion/images/vfx/bolt.png`. If you change the release time in `animations.toml`, change `VolleyVfx.ReleaseTime` to match.
+For a card that hits every enemy, pass them all: **`src/Cards/HaloVolley.cs`** is a complete example (deals damage to ALL enemies, with the bolts spread across them). The bolt count, spread and flight time are constants at the top of `VolleyVfx.cs`. The bolt picture is `AngelsOfDelusion/images/vfx/bolt.png`. If you change the release time in `animations.toml`, change `VolleyVfx.ReleaseTime` to match.
 
 The volley's bow and hands came from inpainting (next section). The hands are swapped with `"hand_far.image"` / `"hand_near.image"` keys, and the bow fades with `"bow.alpha"`.
 
