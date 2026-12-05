@@ -8,16 +8,15 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 namespace AngelsOfDelusion;
 
 /// <summary>
-/// Loads the combat sprites straight from PNG files next to the mod DLL, so art can be
-/// swapped without a Godot export / .pck. Drop your files into mods/AngelsOfDelusion/art/:
-///   angel_front.png  - the Angel the player controls (front, takes enemy hits)
+/// Loads the pet Angels' combat sprites straight from PNG files next to the mod DLL, so their art can be
+/// swapped without rebuilding. Drop your files into mods/AngelsOfDelusion/art/:
 ///   angel_middle.png - second Angel (pet, own HP)
 ///   angel_back.png   - third Angel (pet, own HP)
 /// Missing files fall back to angel_placeholder.png.
+/// The front Angel (the player) is an animated Spine skeleton instead: see docs/ANIMATION.md.
 /// </summary>
 public static class AngelArt
 {
-    public const string Front = "angel_front.png";
     public const string Middle = "angel_middle.png";
     public const string Back = "angel_back.png";
     private const string Placeholder = "angel_placeholder.png";

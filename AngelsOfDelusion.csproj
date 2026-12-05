@@ -1,4 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Godot.NET.Sdk/4.5.1" InitialTargets="CheckDependencyPaths">
+  <!-- Finds the game. Override with -p:Sts2Path="D:\...\Slay the Spire 2" or in Directory.Build.props. -->
+  <Import Project=".\Sts2PathDiscovery.props" />
 
   <PropertyGroup>
     <AssemblyName>AngelsOfDelusion</AssemblyName>
@@ -7,37 +9,53 @@
     <LangVersion>12.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-
-    <!-- Override on the command line if your install lives elsewhere: -p:Sts2Dir="D:\..." -->
-    <Sts2Dir Condition="'$(Sts2Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
-    <Sts2Data>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2Data>
-    <BaseLibDir Condition="'$(BaseLibDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\2868840\3737335127\BaseLib</BaseLibDir>
-    <ModInstallDir>$(Sts2Dir)\mods\AngelsOfDelusion</ModInstallDir>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
+    <!-- Mods are built for all platforms; the game's own DLLs are x64. -->
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+    <!-- Godot 4.5.1 (.NET) with the Spine plugin, as installed by tools/setup.ps1. Used to export the .pck. -->
+    <GodotPath Condition="'$(GodotPath)' == ''">$(LOCALAPPDATA)/sts2-modding/godot/Godot_v4.5.1-stable_mono_win64/Godot_v4.5.1-stable_mono_win64_console.exe</GodotPath>
+    <ModInstallDir>$(ModsPath)$(AssemblyName)/</ModInstallDir>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Reference Include="sts2"><HintPath>$(Sts2Data)\sts2.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="GodotSharp"><HintPath>$(Sts2Data)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="0Harmony"><HintPath>$(Sts2Data)\0Harmony.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="BaseLib"><HintPath>$(BaseLibDir)\BaseLib.dll</HintPath><Private>false</Private></Reference>
+  <ItemGroup Condition="Exists('$(Sts2DataDir)')">
+    <Reference Include="sts2"><HintPath>$(Sts2DataDir)/sts2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="art\**;tools\**" />
-    <Compile Remove="art\**;tools\**" />
+    <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.9" PrivateAssets="All" />
   </ItemGroup>
 
-  <!-- dotnet build -c Release -p:Install=true  copies the mod into the game's mods folder. -->
-  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(Install)' == 'true'">
+  <ItemGroup>
+    <Compile Remove="art/**;tools/**;rig/**;dev/**;docs/**;AngelsOfDelusion/**" />
+    <None Include="AngelsOfDelusion.json;project.godot;README.md;docs/**;rig/*.toml" />
+  </ItemGroup>
+
+  <Target Name="CheckDependencyPaths">
+    <Error Text=" Slay the Spire 2 not found at '$(Sts2DataDir)'. Pass -p:Sts2Path=... (see README)."
+           Condition="'$(Sts2DataDir)' == '' or !Exists('$(Sts2DataDir)')" />
+  </Target>
+
+  <!-- Every build copies the DLL, manifest and pet art into the game's mods folder. -->
+  <Target Name="InstallMod" AfterTargets="PostBuildEvent">
     <ItemGroup>
-      <ModArt Include="art\characters\*.png" />
+      <ModArt Include="art/characters/*.png" />
     </ItemGroup>
-    <Copy SourceFiles="$(OutDir)AngelsOfDelusion.dll;AngelsOfDelusion.json" DestinationFolder="$(ModInstallDir)" />
-    <Copy SourceFiles="@(ModArt)" DestinationFolder="$(ModInstallDir)\art" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;AngelsOfDelusion.json" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="@(ModArt)" DestinationFolder="$(ModInstallDir)art" />
     <Message Importance="high" Text="Installed to $(ModInstallDir)" />
   </Target>
 
+  <!-- dotnet publish also exports the Godot assets (animations, scenes) as AngelsOfDelusion.pck. -->
+  <Target Name="NeedGodotForPublish" BeforeTargets="Publish">
+    <Error Text=" Godot not found at '$(GodotPath)'. Run tools/setup.ps1 first (see README)."
+           Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')" />
+  </Target>
+
+  <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(IsInnerGodotExport)' != 'true'">
+    <Message Text="Exporting Godot .pck to $(ModInstallDir)" Importance="high" />
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;BasicExport&quot; &quot;$(ModInstallDir)$(AssemblyName).pck&quot;"
+          EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1" />
+  </Target>
 </Project>

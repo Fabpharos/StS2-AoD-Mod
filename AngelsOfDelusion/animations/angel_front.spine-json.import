@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.json"
+type="SpineSkeletonFileResource"
+uid="uid://dmag5wnqg47fr"
+path="res://.godot/imported/angel_front.spine-json-ec5878da368d58eefeb5b56ef59dfbe0.spjson"
+
+[deps]
+
+source_file="res://AngelsOfDelusion/animations/angel_front.spine-json"
+dest_files=["res://.godot/imported/angel_front.spine-json-ec5878da368d58eefeb5b56ef59dfbe0.spjson"]
+
+[params]
+
